@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Network Graph Visualizer</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 280px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0f0f1a;
+      color: #e2e8f0;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      padding: 16px 18px 14px;
+      border-bottom: 1px solid #2d3748;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-icon {
+      width: 28px;
+      height: 28px;
+    }
+
+    .header h1 {
+      font-size: 13px;
+      font-weight: 600;
+      color: #90cdf4;
+      letter-spacing: 0.3px;
+    }
+
+    .header p {
+      font-size: 10px;
+      color: #718096;
+      margin-top: 1px;
+    }
+
+    .body {
+      padding: 16px 18px;
+    }
+
+    .url-display {
+      font-size: 10px;
+      color: #718096;
+      background: #1a1a2e;
+      border: 1px solid #2d3748;
+      border-radius: 6px;
+      padding: 7px 10px;
+      margin-bottom: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .analyze-btn {
+      width: 100%;
+      padding: 10px;
+      background: linear-gradient(135deg, #3182ce, #553c9a);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+      letter-spacing: 0.3px;
+    }
+
+    .analyze-btn:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
+    .analyze-btn:active:not(:disabled) { transform: translateY(0); }
+    .analyze-btn:disabled { opacity: 0.5; cursor: default; }
+
+    .status {
+      margin-top: 12px;
+      font-size: 11px;
+      text-align: center;
+      min-height: 16px;
+      color: #718096;
+    }
+
+    .status.success { color: #68d391; }
+    .status.error   { color: #fc8181; }
+    .status.loading { color: #90cdf4; }
+
+    .stats {
+      display: none;
+      margin-top: 12px;
+      background: #1a1a2e;
+      border: 1px solid #2d3748;
+      border-radius: 8px;
+      padding: 10px 14px;
+      gap: 0;
+    }
+
+    .stats.visible { display: block; }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      padding: 3px 0;
+    }
+
+    .stat-label { color: #718096; }
+    .stat-value { color: #90cdf4; font-weight: 600; }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #2d3748;
+      margin: 8px 0 6px;
+    }
+
+    .legend {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      color: #a0aec0;
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <img class="header-icon" src="icons/icon48.png" alt="" />
+    <div>
+      <h1>Network Graph Visualizer</h1>
+      <p>Analyze page structure as a graph</p>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="url-display" id="urlDisplay">Loading...</div>
+
+    <button class="analyze-btn" id="analyzeBtn">Analyze Page</button>
+
+    <div class="status" id="status"></div>
+
+    <div class="stats" id="stats">
+      <div class="stat-row">
+        <span class="stat-label">Nodes</span>
+        <span class="stat-value" id="nodeCount">—</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Edges</span>
+        <span class="stat-value" id="edgeCount">—</span>
+      </div>
+      <hr class="divider" />
+      <div class="stat-row">
+        <span class="stat-label">Headings</span>
+        <span class="stat-value" id="headingCount">—</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Links</span>
+        <span class="stat-value" id="linkCount">—</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Images</span>
+        <span class="stat-value" id="imageCount">—</span>
+      </div>
+    </div>
+
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#ec4899"></div>Page</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#68d391"></div>Heading</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#63b3ed"></div>Link</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#f6ad55"></div>External</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#b794f4"></div>Image</div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
